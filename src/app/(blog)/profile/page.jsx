@@ -1,0 +1,19 @@
+import { options } from "@/app/api/auth/[...nextauth]/options";
+import { getServerSession } from "next-auth";
+import { ProfileImageUploader } from '@/components/ProfileImageUploader';
+export default async function Profile() {
+
+
+    const session = await getServerSession(options)
+
+    return (<section>
+        <h1 style={ {color: 'white'} }>
+            Profile
+        </h1>
+
+        <ProfileImageUploader user={session.user}/>
+        </section>
+
+        
+    )
+}
